@@ -31,17 +31,23 @@ Not here yet: sound, real 3D models, more map, animals, towns, horse travel, bas
 | --- | --- |
 | `index.html` | the page: canvas, HUD, touch controls, overlay cards |
 | `style.css` | all UI styling |
-| `game.js` | the readable game source (three.js, ES modules) |
-| `game.bundle.js` | the built game that the page actually loads (no build step needed to play) |
-| `build.mjs` | esbuild config: `game.js` -> `game.bundle.js` |
+| `game.js` | the game source: one ES module that imports three.js |
+| `build.mjs` | optional esbuild config that bundles `game.js` into a single offline `game.bundle.js` |
 | `test-smoke.mjs` | headless Chrome smoke test: 20 assertions over the real game |
 | `THIRD-PARTY-LICENSES.md` | three.js MIT notice |
+
+## How it loads
+
+`index.html` imports `three.js` (pinned to 0.180.0) from jsDelivr through an import map and
+runs `game.js` as a module. Nothing else is fetched: no analytics, no fonts, no network calls
+after the page loads. If you want a fully offline copy, run the build below and point the page
+at `game.bundle.js` instead.
 
 ## Build and test
 
 ```
 npm install
-npm run build     # game.js -> game.bundle.js
+npm run build     # game.js -> game.bundle.js (optional, for an offline single file)
 npm test          # headless Chrome at a 390x844 phone viewport
 ```
 
