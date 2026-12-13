@@ -1,0 +1,16 @@
+{
+  "name": "weastland",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "أرض النجاة - an original low-poly 3D survival game for mobile browsers",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test-smoke.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "puppeteer": "^23.11.1",
+    "three": "^0.180.0"
+  }
+}
