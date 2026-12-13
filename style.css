@@ -1,0 +1,82 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0; height: 100%; overflow: hidden;
+  background: #10160f; color: #eaf2e6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Naskh Arabic", sans-serif;
+  touch-action: none; user-select: none;
+}
+#cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+#hud {
+  position: fixed; top: 0; right: 0; left: 0;
+  padding: calc(8px + env(safe-area-inset-top)) 10px 0 10px;
+  display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+}
+#hud .row { display: flex; gap: 6px; justify-content: flex-start; flex-wrap: wrap; }
+.chip {
+  background: rgba(12, 20, 12, .62); border: 1px solid rgba(180, 220, 170, .18);
+  border-radius: 10px; padding: 5px 9px; font-size: 13px; line-height: 1.5;
+  display: flex; align-items: center; gap: 6px; backdrop-filter: blur(3px);
+}
+.chip b { font-size: 15px; font-weight: 700; }
+.chip .lbl { opacity: .8; font-size: 12px; }
+.chip .bar { display: inline-block; width: 78px; height: 7px; border-radius: 4px; background: rgba(255,255,255,.16); overflow: hidden; }
+.chip .bar i { display: block; height: 100%; width: 100%; background: #6fd06a; transition: width .2s linear, background .2s linear; }
+#chip-day.night { background: rgba(18, 22, 46, .75); border-color: rgba(150, 175, 255, .35); }
+
+#craft {
+  position: fixed; bottom: calc(176px + env(safe-area-inset-bottom)); left: 50%;
+  transform: translateX(-50%); display: flex; gap: 7px; z-index: 3;
+}
+.craft-btn {
+  font: inherit; font-size: 12.5px; color: #eaf2e6; padding: 7px 11px;
+  background: rgba(20, 32, 20, .82); border: 1px solid rgba(190, 230, 175, .28);
+  border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap;
+}
+.craft-btn small { font-size: 10px; opacity: .75; white-space: nowrap; }
+.craft-btn:disabled { opacity: .4; }
+.craft-btn.ready { border-color: #8fe07a; box-shadow: 0 0 0 1px rgba(143, 224, 122, .4) inset; }
+
+#stick {
+  position: fixed; bottom: calc(24px + env(safe-area-inset-bottom)); left: calc(18px + env(safe-area-inset-left));
+  width: 116px; height: 116px; border-radius: 50%;
+  background: rgba(10, 18, 10, .45); border: 1px solid rgba(190, 230, 175, .25);
+  touch-action: none; z-index: 4;
+}
+#knob {
+  position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: 0;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: rgba(200, 240, 190, .5); border: 1px solid rgba(230, 255, 225, .5);
+}
+#act {
+  position: fixed; bottom: calc(30px + env(safe-area-inset-bottom)); right: calc(20px + env(safe-area-inset-right));
+  width: 92px; height: 92px; border-radius: 50%; font: inherit; font-size: 15px; font-weight: 600;
+  color: #10160f; background: rgba(200, 240, 190, .82); border: 2px solid rgba(255,255,255,.45);
+  z-index: 4; touch-action: none;
+}
+#act.busy { transform: scale(.94); }
+#act.attack { background: rgba(255, 150, 130, .9); }
+
+#hint {
+  position: fixed; bottom: calc(238px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  font-size: 12.5px; opacity: .82; text-align: center; width: 70%; pointer-events: none;
+}
+
+#overlay {
+  position: fixed; inset: 0; display: none; place-items: center; z-index: 9;
+  background: radial-gradient(circle at 50% 35%, rgba(12, 20, 14, .72), rgba(6, 10, 7, .94));
+  padding: 20px;
+}
+#overlay.show { display: grid; }
+#overlay .card {
+  max-width: 380px; text-align: center; background: rgba(16, 24, 16, .9);
+  border: 1px solid rgba(190, 230, 175, .22); border-radius: 18px; padding: 20px 18px;
+}
+#overlay h1 { margin: 0 0 8px; font-size: 22px; }
+#overlay p { margin: 0 0 12px; font-size: 14px; line-height: 1.75; opacity: .9; }
+#overlay ul { margin: 0 0 14px; padding-inline-start: 18px; text-align: start; font-size: 13px; line-height: 1.9; opacity: .82; }
+#overlay button {
+  font: inherit; font-size: 16px; font-weight: 700; padding: 12px 30px; border-radius: 12px;
+  color: #10160f; background: #9fe88a; border: 0;
+}
+#ov-note { font-size: 11.5px; opacity: .55; margin-top: 10px; margin-bottom: 0; }
